@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Hoco Power Bank J46 — 10000 mAh</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222;}
+header {background:linear-gradient(135deg,#000,#333);color:#fff;padding:60px 20px;text-align:center;}
+header h1 {font-size:38px;margin-bottom:10px;}
+header p {font-size:18px;margin-bottom:30px;}
+.btn {background:#ff5a00;color:#fff;padding:15px 32px;text-decoration:none;border-radius:30px;font-size:18px;border:none;cursor:pointer;}
+.container {max-width:1100px;margin:auto;padding:40px 20px;}
+.product {display:flex;flex-wrap:wrap;gap:40px;align-items:center;}
+.product img {max-width:340px;width:100%;border-radius:16px;}
+.price {font-size:36px;color:#ff5a00;margin:18px 0;font-weight:bold;}
+.features {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:30px;}
+.card {background:#fff;padding:22px;border-radius:14px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.1);}
+.card h3 {color:#ff5a00;margin-bottom:8px;}
+.order {background:#fff;padding:36px 20px;border-radius:16px;text-align:center;margin-top:30px;}
+input {padding:12px;width:90%;max-width:350px;margin:10px 0;border-radius:8px;border:1px solid #ccc;font-size:16px;}
+.triggers {background:#fff;margin-top:30px;padding:30px;border-radius:16px;box-shadow:0 5px 15px rgba(0,0,0,.1);}
+.triggers h2 {color:#ff5a00;text-align:center;margin-bottom:20px;}
+.triggers ul {list-style:none;padding:0;font-size:18px;}
+.triggers li {margin-bottom:12px;padding-left:20px;position:relative;}
+.triggers li:before {content:"🔥";position:absolute;left:0;}
+footer {background:#111;color:#fff;text-align:center;padding:18px;font-size:14px;margin-top:40px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Hoco Power Bank J46</h1>
+<p>Компактний павербанк 10000 mAh — заряд завжди з тобою</p>
+<a href="#order" class="btn">Замовити зараз</a>
+</header>
+
+<section class="container">
+<div class="product">
+<img src="assets/hoco-j46.jpg" alt="Hoco Power Bank J46">
+<div>
+<h2>Надійний вибір для щоденного використання</h2>
+<p>Ємність 10000 mAh, LED індикатор заряду, два USB-виходи та багаторівневий захист для твоїх пристроїв.</p>
+<div class="price">599 грн</div>
+<a href="#order" class="btn">Купити зі знижкою</a>
+</div>
+</div>
+</section>
+
+<section class="container features">
+<div class="card"><h3>10000 mAh</h3><p>2–3 зарядки смартфона</p></div>
+<div class="card"><h3>2 USB</h3><p>Заряджай два пристрої одночасно</p></div>
+<div class="card"><h3>LED дисплей</h3><p>Контроль рівня заряду</p></div>
+<div class="card"><h3>Захист</h3><p>Від перегріву та перенапруги</p></div>
+</section>
+
+<section class="container triggers">
+<h2>Чому варто замовити зараз?</h2>
+<ul>
+<li>Обмежена кількість — залишилось лише 7 шт.</li>
+<li>Ексклюзивна ціна: 599 грн</li>
+<li>Швидка доставка по всій Україні — 1–2 дні</li>
+<li>LED-дисплей + багаторівневий захист</li>
+<li>Хіт продажу — тисячі задоволених користувачів</li>
+</ul>
+</section>
+
+<section class="container order" id="order">
+<h2>Оформити замовлення</h2>
+<p>Залиш контакти — ми передзвонимо</p>
+<form id="orderForm">
+<input type="text" placeholder="Ваше імʼя" name="name" required><br>
+<input type="tel" placeholder="Телефон" name="phone" required><br>
+<button class="btn" type="submit">Замовити</button>
+</form>
+</section>
+
+<footer>
+© 2025 HOCO Store | Доставка по Україні
+</footer>
+
+<script>
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const formData = { name: this.name.value, phone: this.phone.value };
+    try {
+        const res = await fetch('/.netlify/functions/sendTelegram', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        });
+        const result = await res.json();
+        alert(result.message);
+        this.reset();
+    } catch(err) {
+        alert("Помилка, спробуйте ще раз");
+    }
+});
+</script>
+
+</body>
+</html>
